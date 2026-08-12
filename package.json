@@ -1,0 +1,30 @@
+{
+  "name": "first-repository",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A small full-stack task board demo (Express API + Vite/React client).",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev -w @app/server\" \"npm run dev -w @app/web\"",
+    "dev:api": "npm run dev -w @app/server",
+    "dev:web": "npm run dev -w @app/web",
+    "build": "npm run build -w @app/server && npm run build -w @app/web",
+    "typecheck": "npm run typecheck -w @app/server && npm run typecheck -w @app/web",
+    "lint": "eslint .",
+    "test": "npm run test -w @app/server"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.13.0",
+    "concurrently": "^9.0.1",
+    "eslint": "^9.13.0",
+    "globals": "^15.11.0",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.11.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
